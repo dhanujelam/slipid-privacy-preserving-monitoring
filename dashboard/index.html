@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLIPID / APT-CAM — Privacy-Preserving Monitor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <header class="border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-xl font-bold tracking-tight">SLIPID <span class="text-emerald-400">APT-CAM</span></h1>
+      <p class="text-xs text-slate-400">Privacy-Preserving Skeletal Emergency Detection — Mathematical-Only Pipeline</p>
+    </div>
+    <div class="flex items-center gap-3 text-xs">
+      <span class="px-3 py-1.5 rounded-full bg-emerald-950 border border-emerald-700 text-emerald-300 font-semibold">
+        RAW RGB TRANSMITTED: <span id="rgbTx">0 B</span>
+      </span>
+      <button id="btnDemo" class="px-3 py-1.5 rounded-md bg-sky-600 hover:bg-sky-500 font-medium">Offline Demo</button>
+      <button id="btnWs" class="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 font-medium">Connect WS</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <section class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-sm font-semibold text-slate-300">Anonymized Wireframe View (33 Keypoints)</span>
+        <span id="statusBadge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-900/60 text-emerald-300">NORMAL</span>
+      </div>
+      <canvas id="skeletonCanvas" width="760" height="440" class="w-full rounded-lg bg-slate-950 border border-slate-800"></canvas>
+      <p class="mt-2 text-xs text-slate-500">Zero camera imagery is rendered, stored, or transmitted — only 3D joint coordinates enter the dashboard.</p>
+    </section>
+
+    <aside class="space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+        <h2 class="text-sm font-semibold text-slate-300">Telemetry &amp; Privacy Proof</h2>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="bg-slate-950 rounded-lg p-3 border border-slate-800">
+            <div class="text-xs text-slate-400">Crowd Count</div>
+            <div id="crowdCount" class="text-2xl font-bold mt-1">0</div>
+          </div>
+          <div class="bg-slate-950 rounded-lg p-3 border border-slate-800">
+            <div class="text-xs text-slate-400">Bandwidth Saved</div>
+            <div id="bwSaved" class="text-2xl font-bold text-emerald-400 mt-1">94.8%</div>
+          </div>
+          <div class="bg-slate-950 rounded-lg p-3 border border-slate-800">
+            <div class="text-xs text-slate-400">Torso Angle</div>
+            <div id="torsoAngle" class="text-xl font-mono font-semibold mt-1">0.0°</div>
+          </div>
+          <div class="bg-slate-950 rounded-lg p-3 border border-slate-800">
+            <div class="text-xs text-slate-400">Vertical Velocity</div>
+            <div id="vertVel" class="text-xl font-mono font-semibold mt-1">0.00</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between pt-1">
+          <span>Stream Source:</span><span id="streamMode" class="text-slate-200 font-medium">Idle</span>
+        </div>
+        <div class="text-xs text-slate-400 flex justify-between">
+          <span>Raw RGB Discarded:</span><span id="rgbDiscarded" class="text-slate-200 font-mono">0.0 MB</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-slate-300 mb-2">Event Log</h2>
+        <ul id="eventLog" class="text-xs space-y-1.5 max-h-48 overflow-y-auto text-slate-400 font-mono"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
